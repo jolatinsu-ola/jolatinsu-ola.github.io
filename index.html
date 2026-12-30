@@ -23,7 +23,7 @@
 .project-group h3.gallery-heading{font-family:var(--serif);font-size:clamp(1.7rem,2.7vw,2.6rem);font-weight:400;line-height:1.15;letter-spacing:-.03em;margin:0 0 23px}
 .commercial-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
 .commercial-grid .project{grid-column:span 2}
-.commercial-grid .project:nth-child(n+4){grid-column:span 3}
+.commercial-grid .project:nth-child(n+4){grid-column:span 2}
 .commercial-grid .project:nth-child(n+4) .project-frame{aspect-ratio:16/10}
 .cinematic-grid .project-frame{aspect-ratio:4/5}
 .project-metric{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:13px;padding-top:11px}
@@ -57,7 +57,7 @@
 <section class="section" id="work"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Portfolio</div><h2>Selected work</h2></div><p>Product motion design, commercials and cinematic brand films.</p></div>
 <section class="project-group" aria-labelledby="motion-heading"><h3 class="gallery-heading" id="motion-heading">AI motion design and commercial advertising</h3><div class="work-grid commercial-grid" id="projects"></div></section>
 <section class="project-group more-work" id="more-work" aria-labelledby="cinematic-heading"><h3 class="gallery-heading" id="cinematic-heading">Cinematic AI filmmaking</h3><div class="work-grid cinematic-grid" id="featured-projects"></div></section>
-<noscript><p>Watch the films directly: <a href="miravi.mp4">MIRAVI</a> · <a href="dr-juice.mp4">Dr Juice</a> · <a href="floral-handbag.mp4">Bag Rosie</a> · <a href="hugos-burger.mp4">Hugo’s Burger</a> · <a href="be-natural.mp4">Tetra Pak — Be: Natural</a> · <a href="activewear.mp4">Gym Bee</a> · <a href="kinnie.mp4">Kinnie</a> · <a href="parfaitique.mp4">Parfaitique</a> (332 LinkedIn impressions).</p></noscript>
+<noscript><p>Watch the films directly: <a href="miravi.mp4">MIRAVI</a> · <a href="nivora.mp4">NIVORA</a> · <a href="dr-juice.mp4">Dr Juice</a> · <a href="floral-handbag.mp4">Bag Rosie</a> · <a href="hugos-burger.mp4">Hugo’s Burger</a> · <a href="be-natural.mp4">Tetra Pak — Be: Natural</a> · <a href="activewear.mp4">Gym Bee</a> · <a href="kinnie.mp4">Kinnie</a> · <a href="parfaitique.mp4">Parfaitique</a> (332 LinkedIn impressions).</p></noscript>
 <dialog class="film-dialog" id="film-dialog" aria-labelledby="film-title">
 <div class="film-dialog-header"><h2 id="film-title"></h2><div class="film-dialog-actions"><button class="film-sound" id="film-sound" type="button" aria-pressed="true" aria-label="Film sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><g class="sound-waves"><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g><g class="sound-cross"><path d="m16 9 5 6m0-6-5 6"/></g></svg><span id="film-sound-label">Sound on</span></button><button class="film-dialog-close" type="button" aria-label="Close film">×</button></div></div>
 <video id="film-player" controls playsinline preload="none"></video><p class="film-dialog-status" id="film-status" role="status"></p>
@@ -77,6 +77,7 @@
 const portfolio = {
   projects:[
     {title:'MIRAVI', category:'Luxury product motion design', description:'', duration:'0:15', url:'miravi.mp4', poster:'miravi.jpg', position:'50% 62%', group:'commercial'},
+    {title:'NIVORA', category:'SaaS product animation & motion graphics', description:'', duration:'0:30', url:'nivora.mp4', poster:'nivora.jpg', position:'75% center', group:'commercial'},
     {title:'Dr Juice — Unbag the Power', category:'Dynamic product animation', description:'', duration:'0:15', url:'dr-juice.mp4', poster:'dr-juice.jpg', group:'commercial'},
     {title:'Bag Rosie', category:'Product transformation', description:'From a floral sketch to a statement accessory.', duration:'0:20', url:'floral-handbag.mp4', poster:'floral-handbag.jpg', group:'commercial'},
     {title:"Hugo’s Burger", category:'Food advertising', description:'', duration:'0:15', url:'hugos-burger.mp4', poster:'hugos-burger.jpg', group:'commercial'},
@@ -176,4 +177,3 @@ portfolio.projects.forEach(project=>{
 });
 </script>
 </body></html>
-
