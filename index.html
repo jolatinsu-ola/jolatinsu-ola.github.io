@@ -34,6 +34,7 @@
 @media(min-width:651px) and (max-width:950px){.hero h1{font-size:clamp(4.2rem,8vw,5.7rem)}.commercial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.commercial-grid .project,.commercial-grid .project:nth-child(n+4){grid-column:span 1}.commercial-grid .project:nth-child(n+4) .project-frame{aspect-ratio:4/5}.services{grid-template-columns:repeat(2,minmax(0,1fr))}.service:nth-child(3){border-left:0}.service:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:650px){.hero h1{font-size:clamp(2.85rem,11.9vw,5.1rem)}.hero-roles{max-width:100%}.commercial-grid{grid-template-columns:1fr}.commercial-grid .project,.commercial-grid .project:nth-child(n+4){grid-column:span 1}.commercial-grid .project:nth-child(n+4) .project-frame{aspect-ratio:16/10}.services{grid-template-columns:1fr}.hero-shot .shot-label small{font-size:.64rem}}
 </style>
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="#home" aria-label="Justina Olatinsu home"><span class="brand-monogram" aria-hidden="true">JO</span><span>JUSTINA<br>OLATINSU</span></a><nav class="site-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a></nav><a class="header-cta" href="#contact">Let's collaborate</a></div></header>
@@ -157,7 +158,7 @@ player.addEventListener('playing',()=>{filmStatus.textContent='';updateSoundCont
 player.addEventListener('error',()=>{if(dialog.open) filmStatus.textContent='This film could not load. Please try again.';});
 portfolio.projects.forEach(project=>{
   const card=document.createElement('article');card.className='project'+(project.impressions?' with-impressions':'');
-  const button=document.createElement('button');button.type='button';button.className='project-frame'+(project.closeUp?' close-up':'');button.setAttribute('aria-label','Play '+project.title);
+  const button=document.createElement('button');button.type='button';button.className='project-frame'+(project.closeUp?' close-up':'');button.setAttribute('aria-label','Play '+project.title);button.dataset.previewFilm=project.url;
   const img=document.createElement('img');img.src=project.poster;img.alt='';img.loading='lazy';img.decoding='async';if(project.position)img.style.objectPosition=project.position;
   const play=document.createElement('span');play.className='play';play.setAttribute('aria-hidden','true');
   const duration=document.createElement('span');duration.className='duration';duration.textContent=project.duration;
@@ -176,4 +177,6 @@ portfolio.projects.forEach(project=>{
   card.append(button,meta);(project.group==='cinematic'?featured:gallery).append(card);
 });
 </script>
+<script src="motion.js" defer></script>
 </body></html>
+
