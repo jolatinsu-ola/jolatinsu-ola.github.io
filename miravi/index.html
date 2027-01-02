@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="refined.css">
+<link rel="stylesheet" href="refined.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,8 +41,8 @@
     <div class="hero-actions"><a class="button button-lime" href="#contact">Discuss your project</a><a class="text-link light" href="#services">Explore our services</a></div>
   </div>
   <div class="engine">
-    <div class="engine-top"><span>Explore our expertise</span><span class="engine-instruction">Drag to rotate</span></div>
-    <div class="engine-scene" id="engine-scene" tabindex="0" role="region" aria-label="Interactive 3D studio cube. Use left and right arrow keys to explore our departments">
+    <div class="engine-top"><span>Explore our expertise</span><div class="engine-tools"><span class="engine-instruction"><span aria-hidden="true">↔</span> Drag or swipe</span><button type="button" class="engine-motion-toggle" id="engine-motion-toggle" aria-label="Pause automatic cube rotation" hidden><span class="motion-glyph" aria-hidden="true"></span><span id="engine-motion-label">Pause</span></button></div></div>
+    <div class="engine-scene" id="engine-scene" tabindex="0" role="region" aria-label="Interactive 3D studio cube. Drag or swipe left or right, or use the arrow keys to explore our departments">
       <div class="engine-glow" aria-hidden="true"></div>
       
       <div class="engine-shadow" aria-hidden="true"></div>
@@ -173,7 +173,7 @@
 <div class="agency-film-header"><h2 id="agency-film-title">AI film</h2><div class="film-actions"><button class="film-sound" type="button" aria-pressed="true">Sound on</button><button class="agency-film-close" type="button" aria-label="Close film">×</button></div></div>
 <video controls playsinline preload="none"></video><p role="status"></p>
 </dialog>
-<script src="script.js" defer></script>
+<script src="script.js?v=2" defer></script>
 
 </body>
 </html>

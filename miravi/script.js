@@ -83,32 +83,92 @@
     if(department.jump!==undefined)link.dataset.serviceJump=department.jump;else delete link.dataset.serviceJump;
     const detail=document.querySelector('.engine-detail');detail.classList.remove('swap');if(animate){void detail.offsetWidth;detail.classList.add('swap')}
   }
-  buttons.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
-  faces.forEach((b,i)=>b.addEventListener('click',()=>{if(Date.now()>ignoreClick)choose(i)}));
-  scene.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(selected+(e.key==='ArrowRight'?1:-1))}else if(e.key==='Home'||e.key==='End'){e.preventDefault();choose(e.key==='Home'?0:3)}});
+  // Auto-rotate only while visible. Intentional interaction hands the cube to the visitor.
+  const motionToggle=$('engine-motion-toggle'),motionLabel=$('engine-motion-label');
+  const detailStatus=document.querySelector('.engine-detail');
+  let autoEnabled=!reduce.matches,autoTimer=0,sceneVisible=false,hovering=false,focusInside=false;
+  const firstRect=scene.getBoundingClientRect();
+  sceneVisible=firstRect.bottom>0&&firstRect.top<innerHeight*.9;
+  function autoCanRun(){
+    return autoEnabled&&!reduce.matches&&sceneVisible&&!document.hidden&&!hovering&&!focusInside&&!drag;
+  }
+  function syncMotion(delay=2800){
+    clearTimeout(autoTimer);autoTimer=0;
+    const active=autoCanRun();
+    engine.classList.toggle('auto-running',active);
+    motionToggle.dataset.paused=String(!autoEnabled||reduce.matches);
+    motionToggle.setAttribute('aria-label',autoEnabled&&!reduce.matches?'Pause automatic cube rotation':'Play automatic cube rotation');
+    motionLabel.textContent=autoEnabled&&!reduce.matches?'Pause':'Play';
+    detailStatus.setAttribute('aria-live',active?'off':'polite');
+    if(active)autoTimer=setTimeout(()=>{
+      if(!autoCanRun())return;
+      choose(selected+1);
+      syncMotion(5800);
+    },delay);
+  }
+  function stopAuto(){autoEnabled=false;syncMotion()}
+  motionToggle.hidden=reduce.matches;
+  motionToggle.addEventListener('click',()=>{
+    if(reduce.matches)return;
+    autoEnabled=!autoEnabled;syncMotion(autoEnabled?850:2800);
+  });
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{stopAuto();choose(i)}));
+  faces.forEach((b,i)=>b.addEventListener('click',()=>{if(Date.now()>ignoreClick){stopAuto();choose(i)}}));
+  scene.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stopAuto();choose(selected+(e.key==='ArrowRight'?1:-1))}else if(e.key==='Home'||e.key==='End'){e.preventDefault();stopAuto();choose(e.key==='Home'?0:3)}});
   function resetPointer(){
     floating.style.setProperty('--pointer-x','0deg');floating.style.setProperty('--pointer-y','0deg');floating.style.setProperty('--drag-x','0px');
   }
-  scene.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};dragged=false});
+  function currentYaw(){
+    try{
+      const m=new DOMMatrixReadOnly(getComputedStyle(cube).transform);
+      const deg=Math.atan2(m.m31,m.m11)*180/Math.PI;
+      return deg+360*Math.round((turn-deg)/360);
+    }catch{return turn}
+  }
+  scene.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;syncMotion()}});
+  scene.addEventListener('pointerdown',e=>{
+    if(e.button!==0||drag)return;
+    const base=currentYaw();drag={id:e.pointerId,x:e.clientX,y:e.clientY,base};dragged=false;stopAuto();
+  });
   scene.addEventListener('pointermove',e=>{
     if(drag?.id===e.pointerId){
       const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
       if(!dragged&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.25){
-        dragged=true;try{scene.setPointerCapture(e.pointerId)}catch{}
+        dragged=true;engine.classList.add('is-dragging');try{scene.setPointerCapture(e.pointerId)}catch{}
       }
-      if(dragged&&!reduce.matches){floating.style.setProperty('--pointer-y',Math.max(-11,Math.min(11,dx*.055))+'deg');floating.style.setProperty('--pointer-x','0deg');floating.style.setProperty('--drag-x',Math.max(-22,Math.min(22,dx*.075))+'px')}
+      if(dragged&&!reduce.matches){
+        const displacement=Math.max(-105,Math.min(105,dx*.48));
+        cube.style.setProperty('--turn',(drag.base+displacement)+'deg');
+      }
     }
   },{passive:true});
   function endDrag(e,cancel=false){
     if(!drag||drag.id!==e.pointerId)return;
     const dx=e.clientX-drag.x,was=dragged;drag=null;dragged=false;resetPointer();
-    if(was){ignoreClick=Date.now()+320;if(!cancel&&Math.abs(dx)>31)choose(selected+(dx<0?1:-1));}
+    engine.classList.remove('is-dragging');
+    if(was){
+      ignoreClick=Date.now()+320;
+      // Re-enable easing before snapping to the chosen face.
+      void cube.offsetWidth;
+      if(!cancel&&Math.abs(dx)>31)choose(selected+(dx<0?1:-1));
+      else cube.style.setProperty('--turn',turn+'deg');
+    }
     if(scene.hasPointerCapture?.(e.pointerId))scene.releasePointerCapture(e.pointerId);
   }
   scene.addEventListener('pointerup',e=>endDrag(e));scene.addEventListener('pointercancel',e=>endDrag(e,true));addEventListener('pointerup',e=>endDrag(e));
-  scene.addEventListener('pointerleave',()=>{if(!drag)resetPointer()});
+  scene.addEventListener('pointerleave',()=>{hovering=false;if(!drag)resetPointer();syncMotion()});
   scene.addEventListener('dragstart',e=>e.preventDefault());
-  choose(0,false);
+  engine.addEventListener('focusin',e=>{focusInside=e.target!==motionToggle;syncMotion()});
+  engine.addEventListener('focusout',e=>{if(!engine.contains(e.relatedTarget)||e.relatedTarget===motionToggle){focusInside=false;syncMotion()}});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(entries=>{sceneVisible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.35;syncMotion()},{threshold:[0,.35]}).observe(scene);
+  }
+  document.addEventListener('visibilitychange',()=>syncMotion());
+  reduce.addEventListener?.('change',()=>{
+    if(reduce.matches){autoEnabled=false;resetPointer();cube.style.setProperty('--turn',turn+'deg')}
+    motionToggle.hidden=reduce.matches;syncMotion();
+  });
+  choose(0,false);syncMotion(1800);
   document.documentElement.classList.add('motion-ready');
   
   // The actual films play only on explicit visitor selection.

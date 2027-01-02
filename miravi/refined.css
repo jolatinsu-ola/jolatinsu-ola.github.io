@@ -170,3 +170,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 @media(max-width:360px){.hero h1{font-size:3.38rem}.engine-scene{--cube:196px;height:286px}.header-contact{padding:8px 7px;font-size:.66rem}.wordmark>span{font-size:1.45rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .work-section a:focus-visible,.production a:focus-visible{outline-color:#687a63}
+
+/* A restrained showroom motion, with direct manipulation and a pause control. */
+.engine-top{gap:10px;flex-wrap:wrap}
+.engine-tools{display:flex;align-items:center;gap:12px}
+.engine-instruction{display:inline-flex;align-items:center;gap:6px;color:#c4c9c0;white-space:nowrap}
+.engine-instruction>span{display:inline-block;font-size:1.04rem;line-height:1;color:#e1e4dc}
+.engine-motion-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:4px 8px;border:1px solid #b9c3b34d;border-radius:4px;background:transparent;color:#d4d7d0;font:500 .72rem var(--body);letter-spacing:0;cursor:pointer;white-space:nowrap}
+.engine-motion-toggle[hidden]{display:none}
+.engine-motion-toggle:hover{border-color:#dbe0d5;color:#fff}
+.motion-glyph{display:inline-block;width:10px;height:10px;border-left:2px solid currentColor;border-right:2px solid currentColor}
+.engine-motion-toggle[data-paused="true"] .motion-glyph{width:0;height:0;border-left:7px solid currentColor;border-right:0;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.engine-scene{user-select:none;-webkit-user-select:none}
+.cube-face{cursor:grab}
+.engine.is-dragging .cube-face,.engine.is-dragging .engine-scene{cursor:grabbing}
+.engine.is-dragging .cube{transition:none!important}
+.engine.auto-running .engine-float{animation:miravi-showroom-float 6.4s ease-in-out infinite!important}
+.engine.auto-running .cube{transition:transform 1.65s cubic-bezier(.45,.02,.23,1)}
+@keyframes miravi-showroom-float{
+  0%,100%{transform:translateY(0px) rotateZ(-1.3deg) rotateX(0deg)}
+  50%{transform:translateY(-8px) rotateZ(1.7deg) rotateX(2deg)}
+}
+@media(max-width:610px){
+  .engine-top{gap:6px;font-size:.74rem;flex-wrap:nowrap}
+  .engine-tools{gap:7px}
+  .engine-instruction{font-size:.7rem;gap:3px}
+  .engine-motion-toggle{min-height:32px;padding:4px 6px;font-size:.69rem}
+}
+@media(max-width:360px){.engine-top{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.engine.auto-running .engine-float{animation:none!important;transform:none!important}.engine.auto-running .cube{transition:none!important}}
